@@ -1,0 +1,411 @@
+/* =========================================================
+   EZAT CRICKET CLUB - SQUAD PAGE (squad.html)
+========================================================= */
+
+/* GENERAL SETTINGS */
+
+:root {
+    --bg: #0f1113;
+    --surface: #161a1c;
+    --card: #1b2022;
+    --card-alt: #202426;
+    --border: #303638;
+    --line: #292d2f;
+    --gold: #d4af37;
+    --text: #f5f5f5;
+    --muted: #98a0a2;
+    --radius: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+
+/* SCROLL ANIMATION (added by JavaScript) */
+
+.js-reveal {
+    opacity: 0;
+}
+
+.js-reveal.in-view {
+    animation: revealUp 0.8s ease both;
+}
+
+@keyframes revealUp {
+    from { opacity: 0; translate: 0 30px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: none; }
+}
+
+
+/* HEADER */
+
+.squad-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px 30px;
+    padding: 16px 6%;
+    background: rgba(15, 17, 19, 0.93);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gold);
+}
+
+/* HEADING */
+
+.squadh1p {
+    padding: 14px 22px;
+    background: var(--card);
+    border-left: 3px solid var(--gold);
+    border-radius: 5px;
+    animation: fadeUp 0.7s ease both;
+}
+
+.small-title {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.squadh1p h1 {
+    font-size: 30px;
+    margin-top: 7px;
+}
+
+.squadh1p p {
+    color: #aaaaaa;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* NAVIGATION */
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 35px;
+}
+
+.navbar a {
+    position: relative;
+    text-decoration: none;
+    color: #dddddd;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--gold);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+/* INTRODUCTION */
+
+.squad-intro {
+    text-align: center;
+    padding: 65px 15px 25px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 65%);
+}
+
+.squad-intro h2 {
+    font-size: 38px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.squad-intro p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+/* POSTER GALLERY */
+
+.squad {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 25px 6% 80px;
+    align-items: start;
+}
+
+.poster-card {
+    background: var(--card);
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.poster-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+.poster-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    cursor: zoom-in;
+}
+
+
+/* PHOTO VIEWER (created by JavaScript) */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.92);
+    cursor: zoom-out;
+}
+
+.lightbox.open {
+    display: flex;
+    animation: fadeUp 0.3s ease both;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    box-shadow: 0 0 60px rgba(212, 175, 55, 0.25);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 38px;
+    cursor: pointer;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 28px 10px;
+    background: var(--surface);
+    border-top: 1px solid var(--gold);
+    color: #888888;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+
+/* TABLETS */
+
+@media (max-width: 1000px) {
+
+    .squad-header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .squad {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navbar ul {
+        justify-content: center;
+        gap: 25px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .squad-header {
+        position: static;
+        padding: 15px;
+    }
+
+    .squadh1p {
+        text-align: center;
+    }
+
+    .navbar ul {
+        gap: 15px;
+    }
+
+    .navbar a {
+        font-size: 14px;
+    }
+
+    .squad-intro {
+        padding-top: 40px;
+    }
+
+    .squad-intro h2 {
+        font-size: 26px;
+    }
+
+    .squad {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px 6% 50px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js-reveal {
+        opacity: 1;
+    }
+}
+
+/* =========================
+   BOTTOM APP MENU (phones)
+========================= */
+
+@media (max-width: 700px) {
+
+    .squad-header {
+        position: static;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    body {
+        padding-bottom: 76px;
+    }
+
+    .navbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        background: rgba(15, 17, 19, 0.97);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--gold);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .navbar ul {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .navbar li {
+        flex: 1;
+    }
+
+    .navbar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 9px 2px 8px;
+        font-size: 10px;
+        letter-spacing: 0.3px;
+        text-align: center;
+    }
+
+    .navbar a::before {
+        content: "\2022";
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    .navbar a[href="index.html"]::before   { content: "\1F3E0"; }
+    .navbar a[href="scores.html"]::before  { content: "\1F3CF"; }
+    .navbar a[href="squad.html"]::before   { content: "\1F465"; }
+    .navbar a[href="players.html"]::before { content: "\1F464"; }
+    .navbar a[href="galaries.html"]::before { content: "\1F5BC\FE0F"; }
+    .navbar a[href="about.html"]::before   { content: "\2139\FE0F"; }
+
+    .navbar a::after {
+        display: none;
+    }
+
+    .navbar a.active {
+        background: rgba(212, 175, 55, 0.12);
+        box-shadow: inset 0 2px 0 var(--gold);
+    }
+}

@@ -1,0 +1,237 @@
+/* =====================================================
+   EZAT CRICKET CLUB - SHARED NAVIGATION (nav.css)
+   Linked by every page AFTER its own css file.
+   - Inner pages (squad, scores, players, gallery, about)
+     all get the same navigation as the Players page.
+   - On phones (700px and smaller) EVERY page, home
+     included, gets the app-style bottom menu.
+===================================================== */
+
+:root {
+    --nav-gold: #d4af37;
+}
+
+/* ---------- Desktop / tablet: same as Players (not on home) ---------- */
+@media (min-width: 701px) {
+    header[class$="-header"] .navbar ul {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    header[class$="-header"] .navbar a {
+        position: relative;
+        text-decoration: none;
+        color: #b7babb;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 6px 0;
+        transition: color 0.3s ease;
+    }
+
+    header[class$="-header"] .navbar a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: var(--nav-gold);
+        transition: width 0.3s ease;
+    }
+
+    header[class$="-header"] .navbar a:hover,
+    header[class$="-header"] .navbar a.active {
+        color: var(--nav-gold);
+    }
+
+    header[class$="-header"] .navbar a:hover::after,
+    header[class$="-header"] .navbar a.active::after {
+        width: 100%;
+    }
+}
+
+
+/* ---------- Phones: bottom app menu on every page ---------- */
+/* icons only show on phones */
+.navbar a .nav-ico {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    /* a header with blur would trap a fixed menu inside it */
+    header {
+        position: static !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        transform: none !important;
+    }
+
+    body {
+        padding-bottom: 76px;
+    }
+
+    .navbar {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: fixed !important;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto !important;
+        z-index: 9000;
+        background: rgba(15, 17, 19, 0.97);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--nav-gold);
+        padding: 0 0 env(safe-area-inset-bottom);
+        margin: 0;
+        width: auto;
+        max-height: none;
+        height: auto;
+    }
+
+    .navbar ul {
+        display: flex !important;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: stretch;
+        gap: 0;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar li {
+        flex: 1;
+        display: block;
+        margin: 0;
+    }
+
+    .navbar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 9px 2px 8px;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        text-align: center;
+        text-decoration: none;
+        color: #b7babb;
+    }
+
+    /* icons are inline SVG inside each link (they take the text colour) */
+    .navbar a .nav-ico {
+        display: block !important;
+        width: 24px;
+        height: 24px;
+        flex: none;
+        transition: transform 0.2s ease;
+    }
+
+    .navbar a.active .nav-ico {
+        transform: translateY(-1px) scale(1.08);
+    }
+
+    /* switch off the old emoji / mask icons from earlier versions */
+    .navbar a::before,
+    .navbar a[href]::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    .navbar a::after {
+        display: none !important;
+    }
+
+    .navbar a.active {
+        color: var(--nav-gold);
+        background: rgba(212, 175, 55, 0.12);
+        box-shadow: inset 0 2px 0 var(--nav-gold);
+    }
+}
+
+
+/* =====================================================
+   SHARED HEADER FOR ALL INNER PAGES (logo + name + menu)
+   Same look on Squad, Score Box, Players, Gallery, About.
+   The Home page keeps its own header.
+===================================================== */
+
+header[class$="-header"] {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 30px;
+    padding: 14px 6%;
+    background: rgba(15, 17, 19, 0.93);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--nav-gold);
+}
+
+header[class$="-header"] .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    animation: none;
+}
+
+header[class$="-header"] .logo .image img {
+    width: 54px;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    display: block;
+}
+
+header[class$="-header"] .logo-title {
+    margin: 0;
+    color: var(--nav-gold);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+header[class$="-header"] .logo-tag {
+    margin: 5px 0 0;
+    color: #aeb4b5;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* the Squad page title now sits under the header */
+.squad-title {
+    padding: 28px 6% 0;
+}
+
+@media (max-width: 700px) {
+    header[class$="-header"] {
+        padding: 12px 5%;
+        justify-content: flex-start;
+    }
+    header[class$="-header"] .logo .image img { width: 46px; }
+    header[class$="-header"] .logo-title { font-size: 17px; }
+    header[class$="-header"] .logo-tag { font-size: 10px; letter-spacing: 2px; }
+    .squad-title { padding: 20px 5% 0; }
+}

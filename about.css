@@ -1,0 +1,598 @@
+/* =========================================================
+   EZAT CRICKET CLUB - ABOUT PAGE (about.html)
+========================================================= */
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+:root {
+    --bg: #0f1113;
+    --surface: #171b1d;
+    --card: #1b2022;
+    --card-alt: #202426;
+    --border: #303638;
+    --line: #292d2f;
+    --gold: #d4af37;
+    --gold-soft: #f0d56a;
+    --text: #f5f5f5;
+    --muted: #a4aaac;
+    --radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   SCROLL ANIMATION (added by JavaScript)
+========================= */
+
+.js-reveal {
+    opacity: 0;
+}
+
+.js-reveal.in-view {
+    animation: revealUp 0.8s ease both;
+}
+
+@keyframes revealUp {
+    from { opacity: 0; translate: 0 30px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.about-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: rgba(15, 17, 19, 0.93);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gold);
+    gap: 25px;
+}
+
+.brand h2 {
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.brand h2 span {
+    color: white;
+}
+
+.brand p {
+    color: #92999b;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 7px;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    list-style: none;
+}
+
+.navbar a {
+    position: relative;
+    color: #b7babb;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--gold);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+
+/* =========================
+   ABOUT HERO
+========================= */
+
+.about-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 90px 8%;
+    background: radial-gradient(ellipse at 15% 0%, rgba(212, 175, 55, 0.13) 0%, transparent 60%);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    font-size: clamp(35px, 5vw, 62px);
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.hero-content h1 span,
+.story-heading h2 span,
+.values-heading h2 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 440px;
+    margin: 22px 0 30px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-btn:hover {
+    background: var(--gold);
+    color: var(--bg);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
+}
+
+.hero-image {
+    width: 100%;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.hero-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   CLUB STORY
+========================= */
+
+.club-story {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    padding: 80px 8%;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.story-heading h2 {
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.story-content p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   MISSION AND VISION
+========================= */
+
+.mission-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    padding: 80px 8%;
+}
+
+.mission-card {
+    position: relative;
+    padding: 38px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mission-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.card-number {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.mission-card h2 {
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin: 22px 0 14px;
+}
+
+.mission-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   VALUES
+========================= */
+
+.values-section {
+    padding: 80px 8%;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.values-heading {
+    margin-bottom: 40px;
+}
+
+.values-heading h2 {
+    font-size: 38px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.value-item {
+    padding: 28px 22px;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--card-alt);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.value-item:hover {
+    transform: translateX(6px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+.value-item h3 {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.value-item p {
+    color: #92999b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   CLUB SLOGAN
+========================= */
+
+.club-slogan {
+    text-align: center;
+    padding: 95px 20px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.13) 0%, transparent 60%);
+}
+
+.club-slogan p:first-child {
+    color: #92999b;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.club-slogan h2 {
+    font-size: clamp(28px, 6vw, 56px);
+    letter-spacing: 4px;
+}
+
+.club-slogan h2 span {
+    color: var(--gold);
+}
+
+.club-slogan p:last-child {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 20px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 28px;
+    background: var(--surface);
+    border-top: 1px solid var(--gold);
+}
+
+footer p {
+    color: #777f81;
+    font-size: 12px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .about-header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .navbar ul {
+        justify-content: center;
+    }
+
+    .about-hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 65px 6%;
+    }
+
+    .club-story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 60px 6%;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .about-header {
+        position: static;
+        padding: 22px 5%;
+    }
+
+    .navbar ul {
+        gap: 17px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .about-hero {
+        padding: 50px 5%;
+    }
+
+    .club-story {
+        padding: 50px 5%;
+        gap: 25px;
+    }
+
+    .mission-section {
+        grid-template-columns: 1fr;
+        padding: 50px 5%;
+    }
+
+    .values-section {
+        padding: 50px 5%;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .value-item {
+        padding: 20px 13px;
+    }
+
+    .value-item h3 {
+        font-size: 11px;
+    }
+
+    .value-item p {
+        font-size: 12px;
+    }
+
+    .story-heading h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 360px) {
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js-reveal {
+        opacity: 1;
+    }
+}
+
+/* =========================
+   BOTTOM APP MENU (phones)
+========================= */
+
+@media (max-width: 700px) {
+
+    .about-header {
+        position: static;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    body {
+        padding-bottom: 76px;
+    }
+
+    .navbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        background: rgba(15, 17, 19, 0.97);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--gold);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .navbar ul {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .navbar li {
+        flex: 1;
+    }
+
+    .navbar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 9px 2px 8px;
+        font-size: 10px;
+        letter-spacing: 0.3px;
+        text-align: center;
+    }
+
+    .navbar a::before {
+        content: "\2022";
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    .navbar a[href="index.html"]::before   { content: "\1F3E0"; }
+    .navbar a[href="scores.html"]::before  { content: "\1F3CF"; }
+    .navbar a[href="squad.html"]::before   { content: "\1F465"; }
+    .navbar a[href="players.html"]::before { content: "\1F464"; }
+    .navbar a[href="galaries.html"]::before { content: "\1F5BC\FE0F"; }
+    .navbar a[href="about.html"]::before   { content: "\2139\FE0F"; }
+
+    .navbar a::after {
+        display: none;
+    }
+
+    .navbar a.active {
+        background: rgba(212, 175, 55, 0.12);
+        box-shadow: inset 0 2px 0 var(--gold);
+    }
+}

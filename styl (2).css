@@ -1,0 +1,604 @@
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111315;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+    width: 100%;
+}
+
+.small-title {
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 6% 5px;
+    position: relative;
+    z-index: 2;
+}
+
+
+.logo {
+    text-align: center;
+    background: #1b2022;
+    border-bottom: 2px solid #d4af37;
+    border-radius: 4px;
+    padding: 12px 28px 16px;
+}
+
+.image img {
+    width: 125px;
+    border-radius: 6px;
+    display: block;
+    margin: 0 auto 8px;
+}
+
+.logo h1 {
+    color: #d4af37;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    color: #aeb4b5;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-top: 7px;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    position: relative;
+    z-index: 3;
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 32px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #b7babb;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #d4af37;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    padding: 0 5% 40px;
+}
+
+.heroimg {
+    display: flex;
+    justify-content: center;
+    width: 80%;
+}
+.heroimg img {
+    display: block;
+    width: 80%;
+    max-width: 900px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 75%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 75%,
+        transparent 100%
+    );
+}
+
+/* =========================
+   CLUB INTRODUCTION
+========================= */
+
+.club-intro {
+    text-align: center;
+    padding: 75px 20px;
+    background: #171a1c;
+    border-top: 1px solid #292d2f;
+    border-bottom: 1px solid #292d2f;
+}
+
+.club-intro h2 {
+    font-size: 35px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.club-intro > p:not(.small-title) {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #92999b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   BUTTON LINKS
+========================= */
+
+.club-intro a,
+.club-story a,
+.section-link,
+.home-gallery > a {
+    display: inline-block;
+    text-decoration: none;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 12px 25px;
+    margin-top: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.club-intro a:hover,
+.club-story a:hover,
+.section-link:hover,
+.home-gallery > a:hover {
+    background: #d4af37;
+    color: #111315;
+}
+
+
+/* =========================
+   FEATURED PLAYERS
+========================= */
+
+.featured-players {
+    text-align: center;
+    padding: 85px 7%;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin-bottom: 14px;
+}
+
+.section-heading > p:not(.small-title) {
+    color: #92999b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.featured-card {
+    background: #1b2022;
+    border: 1px solid #303638;
+    border-radius: 5px;
+    overflow: hidden;
+    padding-bottom: 18px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.featured-card:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+}
+
+.featured-card img {
+    width: 100%;
+    height: 260px;
+    display: block;
+    object-fit: contain;
+    background: #202426;
+}
+
+.featured-card h3 {
+    margin-top: 16px;
+    font-size: 17px;
+}
+
+.featured-card p {
+    color: #92999b;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+
+
+
+.squad-intro {
+    text-align: center;
+    padding: 55px 15px 25px;
+}
+
+.squad-intro h2 {
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+.squad-intro p {
+    color: #999999;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+/* POSTER GALLERY */
+
+.squad {
+ display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1200px;
+    margin: 0 auto;
+    
+}
+
+.poster-card {
+      background: #1b2022;
+    border: 1px solid #303638;
+    border-radius: 5px;
+    overflow: hidden;
+    
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.poster-card:hover {
+    transform: translateY(-7px);
+    border-color: #D4AF37;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.poster-card img {
+       width: 100%;
+       height:auto;
+    
+    display: block;
+    object-fit: contain;
+ background: #202426;
+}
+
+/* =========================
+   CLUB STORY
+========================= */
+
+.club-story {
+    text-align: center;
+    padding: 80px 20px;
+    background: #171a1c;
+    border-top: 1px solid #292d2f;
+    border-bottom: 1px solid #292d2f;
+}
+
+.club-story h2 {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.club-story > p:not(.small-title) {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #92999b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   HOME GALLERY
+========================= */
+
+.home-gallery {
+    text-align: center;
+    padding: 85px 7%;
+}
+
+.home-gallery h2 {
+    font-size: 36px;
+    margin-bottom: 14px;
+}
+
+.home-gallery > p:not(.small-title) {
+    color: #92999b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.home-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 35px auto 0;
+}
+
+.home-gallery-grid img {
+    width: 80%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #303638;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.home-gallery-grid img:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    background: #171a1c;
+    border-top: 1px solid #292d2f;
+}
+
+footer > p:first-child {
+    color: #f5f5f5;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+footer span {
+    display: block;
+    color: #d4af37;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+footer .copyright {
+    color: #777f81;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .heroimg img {
+        width: 90%;
+    }
+
+    .navbar ul {
+        gap: 25px;
+    }
+
+    .featured-grid,
+    .home-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px 5%;
+        gap: 18px;
+    }
+
+    .image img {
+        width: 105px;
+    }
+
+    .logo h1 {
+        font-size: 21px;
+    }
+
+    .logo p {
+        font-size: 12px;
+    }
+
+    .navbar ul {
+        gap: 17px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .hero {
+        margin-top: 0;
+        padding: 0 4% 35px;
+    }
+
+    .heroimg img {
+        width: 100%;
+    }
+
+    .club-intro {
+        padding: 55px 18px;
+    }
+
+    .club-intro h2,
+    .club-story h2 {
+        font-size: 27px;
+    }
+
+    .featured-players {
+        padding: 60px 5%;
+    }
+
+    .section-heading h2,
+    .home-gallery h2 {
+        font-size: 28px;
+    }
+
+    .featured-grid,
+    .home-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .featured-card img {
+        height: 190px;
+    }
+
+    .featured-card h3 {
+        font-size: 14px;
+    }
+
+    .home-gallery {
+        padding: 60px 5%;
+    }
+
+    .home-gallery-grid img {
+        height: 150px;
+    }
+
+    .club-story {
+        padding: 60px 18px;
+    }
+
+}
+
+
+/* =========================
+   VERY SMALL MOBILE
+========================= */
+
+@media (max-width: 360px) {
+
+    .featured-grid,
+    .home-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-card img {
+        height: 260px;
+    }
+
+}
+/* TABLETS */
+
+@media (max-width: 1000px) {
+
+    .squad-header {
+    padding: 5px ;
+    }
+
+    .squad {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .navbar ul {
+        gap: 25px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .squad-header {
+        padding: 15px;
+    }
+
+    .squadh1p {
+        text-align: center;
+    }
+
+    .navbar ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar a {
+        font-size: 14px;
+    }
+
+    .squad-intro {
+        padding-top: 35px;
+    }
+
+    .squad-intro h2 {
+        font-size: 25px;
+    }
+
+    .squad {
+        display: grid;
+       
+        padding: 5px 
+    }
+}

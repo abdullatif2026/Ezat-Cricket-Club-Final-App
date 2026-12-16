@@ -1,0 +1,481 @@
+/* =========================================================
+   EZAT CRICKET CLUB - SQUAD PAGE STYLES (standalone)
+========================================================= */
+
+/* ---------- VARIABLES & RESET ---------- */
+
+:root {
+    --bg: #0e1012;
+    --surface: #15181a;
+    --card: #1b2022;
+    --card-alt: #202426;
+    --border: #303638;
+    --line: #262a2c;
+    --gold: #d4af37;
+    --gold-soft: #f0d56a;
+    --text: #f5f5f5;
+    --muted: #98a0a2;
+    --nav: #c3c6c7;
+    --radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible,
+img:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.small-title {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+
+
+/* ---------- SCROLL REVEAL ---------- */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.js .reveal.d1 { transition-delay: 0.1s; }
+.js .reveal.d2 { transition-delay: 0.2s; }
+.js .reveal.d3 { transition-delay: 0.3s; }
+
+
+/* =========================
+   HEADER & NAVIGATION
+========================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px 6%;
+    background: rgba(14, 16, 18, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gold);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    border-radius: var(--radius);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-text strong {
+    color: var(--gold);
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand-text small {
+    color: #aeb4b5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 3px;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 4px;
+    width: 42px;
+    height: 38px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.navbar a {
+    position: relative;
+    text-decoration: none;
+    color: var(--nav);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--gold);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    padding: 13px 28px;
+    margin-top: 28px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: var(--bg);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
+}
+
+.btn-solid {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+.btn-solid:hover {
+    background: var(--gold-soft);
+}
+
+
+/* =========================
+   SQUAD PAGE
+========================= */
+
+.page-hero {
+    text-align: center;
+    padding: 70px 20px 55px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 60%),
+        var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+
+.page-hero h1 {
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.page-hero > p:not(.small-title) {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.squad-intro {
+    text-align: center;
+    padding: 55px 15px 10px;
+}
+
+.squad-intro h2 {
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+.squad-intro p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.squad {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 6% 20px;
+}
+
+.poster-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.poster-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+.poster-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--card-alt);
+    cursor: zoom-in;
+}
+
+.poster-card figcaption {
+    padding: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+}
+
+.squad-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    padding: 10px 5% 80px;
+}
+
+
+/* =========================
+   LIGHTBOX (click image to enlarge)
+========================= */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.92);
+    cursor: zoom-out;
+}
+
+.lightbox.open {
+    display: flex;
+    animation: fadeUp 0.3s ease both;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: 0 0 60px rgba(212, 175, 55, 0.25);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 38px;
+    cursor: pointer;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: none; }
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 36px 15px;
+    background: var(--surface);
+    border-top: 1px solid var(--gold);
+}
+
+.footer-name {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+footer span {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+footer .copyright {
+    color: #777f81;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .navbar {
+        display: none;
+        width: 100%;
+    }
+
+    .site-header.open .navbar {
+        display: block;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        gap: 0;
+        padding-top: 6px;
+    }
+
+    .navbar a {
+        display: block;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .navbar a::after {
+        display: none;
+    }
+
+    .squad {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .brand img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .brand-text strong {
+        font-size: 16px;
+    }
+
+    .brand-text small {
+        font-size: 10px;
+    }
+
+    .page-hero {
+        padding: 45px 18px 38px;
+    }
+
+    .squad-intro {
+        padding-top: 40px;
+    }
+
+    .squad-intro h2 {
+        font-size: 25px;
+    }
+
+    .squad {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
